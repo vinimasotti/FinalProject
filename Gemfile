@@ -55,6 +55,7 @@ end
 group :development, :test do
   gem 'rspec-rails'
   gem 'factory_bot_rails'
+  gem "shoulda-matchers", "~> 8.0"
 end
 
 group :test do
@@ -62,6 +63,7 @@ group :test do
   gem 'capybara' 
   gem 'selenium-webdriver' # for system testing
   gem 'database_cleaner-active_record' # optional but recommended for gitend 
+  gem "minitest", "< 6"
 
 #group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
@@ -79,5 +81,6 @@ gem "actionpack", ">= 7.2.2.1"
 gem "pg"
 gem "rack", ">= 3.1.14"
 gem "active_storage_validations"
+gem "json", "< 3"
 
 

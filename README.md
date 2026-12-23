@@ -19,10 +19,16 @@
 
 # OFFICIAL LAUNCH - MAY 28th # <br>
 
-How to run (assume Ruby, @RubyOnRails and Postgres database already installed) <br> Recommend to run in Windows WSL and Visual Studio Code <br>
-- git clone https://github.com/vinimasotti/FinalProject <br>
-- bundle install <br>
-- cd Finalproject
-- rails db:create
-- rails db:migrate <br>
-- rails s <br>
+## Run locally
+
+Requirements: Ruby 3.3.14, PostgreSQL, Node.js, and Yarn 1.22.
+
+```sh
+bundle install
+yarn install --frozen-lockfile
+bin/rails db:prepare
+bin/rails server
+```
+
+PostgreSQL must be available on `localhost` with the credentials in
+`config/database.yml` (`postgres` / `test`).

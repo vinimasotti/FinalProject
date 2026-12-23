@@ -1,8 +1,11 @@
 {
   "dependencies": {
-    "rails_admin": "3.2.1"
+    "rails_admin": "3.3.2"
+  },
+  "devDependencies": {
+    "sass": "1.109.0"
   },
   "scripts": {
-    "build:css": "sass ./app/assets/stylesheets/rails_admin.scss:./app/assets/builds/rails_admin.css --no-source-map --load-path=node_modules"
+    "build:css": "sass ./app/assets/styles/rails_admin.scss:./app/assets/builds/rails_admin.css --no-source-map --load-path=node_modules"
   }
 }
