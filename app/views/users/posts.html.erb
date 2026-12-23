@@ -1,22 +1,16 @@
 
-<center>
-<h2><%= @user.username %> Posts  </h2>
-<hr>
-
-<div id="posts">
-    <% if @posts.any? %>
-        <% @posts.each do |post| %>
-        <%= render post %>
-        Likes:<%= post.likes.count %>
-        Comments:<%= post.comments.count %>
-        <hr>
-        <% end %>
-    <% else %>
-        <p> No posts yet.</p>
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2"><%= @user.username.presence || @user.email %>'s posts</h1>
+    <% if current_user == @user %>
+      <%= link_to "New post", new_post_path, class: "btn btn-primary" %>
     <% end %>
-</div>
-
-<% if user_signed_in? && current_user == @user %>
-    <%= link_to "New post", new_post_path %>
-  <% end %>
-</center>
+  </div>
+  <div id="posts" class="d-flex flex-column gap-3">
+    <% if @posts.any? %>
+      <%= render @posts %>
+    <% else %>
+      <p class="text-muted">No posts yet.</p>
+    <% end %>
+  </div>
+</main>

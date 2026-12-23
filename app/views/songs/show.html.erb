@@ -5,6 +5,7 @@
 
 <p><strong>Artist:</strong> <%= @song.artist %></p>
 <p><strong>Title:</strong> <%= @song.title %></p>
+<p><strong>Shared by:</strong> <%= link_to(@song.user.username.presence || @song.user.email, @song.user) %></p>
 <p><strong>File Title:</strong> <%= @song.audio_file.filename.to_s if @song.audio_file.attached? %></p>
 
 
@@ -26,8 +27,10 @@
 
 <hr>
 
-<p><br> Click on the button below to add a new song <br>
-<%= link_to "New song", new_song_path %>  </p>
+<% if @song.user == current_user %>
+  <%= button_to "Delete song", song_path(@song), method: :delete, class: "btn btn-outline-danger mt-2" %>
+<% end %>
+<p class="mt-3"><%= link_to "Back to songs", songs_path %></p>
 
 </div>
 </div>

@@ -2,7 +2,8 @@ class SongsController < ApplicationController
 
 
   before_action :authenticate_user!
-  before_action :set_song, only: [:show, :download, :destroy]
+  before_action :set_song, only: [:show, :download]
+  before_action :set_owned_song, only: [:edit, :update, :destroy]
   
 
   def my_songs
@@ -15,11 +16,10 @@ class SongsController < ApplicationController
     end
 
     def index #Retrieve all songs and display them in a list
-      @songs = current_user.songs.order(created_at: :desc)
+      @songs = Song.includes(:user).order(created_at: :desc)
 
       if params[:query].present? && params[:query].strip != ""
         query = ActiveRecord::Base.sanitize_sql_like(params[:query])
-        # Filter current user's songs by artist or title matching query
         @songs = @songs.where('artist ILIKE :query OR title ILIKE :query', query: "%#{query}%").limit(10)
       end
     end
@@ -28,21 +28,18 @@ class SongsController < ApplicationController
     end
 
     def show #Display details about the song
-
-      @song = Song.find(params[:id])
-    
-     # @comment = @post.comments.build
-     # @song = @post.song || Song.new  # Assign a new Song if no association exists
-  
-      @alternate_post = Song.find(params[:id])
     end
 
     def destroy # Delete song from a database
-      begin
-        @song.destroy!
-        redirect_to songs_path, notice: "Song was successfully deleted."
-      rescue ActiveRecord::RecordNotDestroyed => e
-        redirect_to @song, alert: "Error deleting the song: #{e.message}"
+      @song.destroy!
+      redirect_to songs_path, notice: "Song was successfully deleted."
+    end
+
+    def update
+      if @song.update(song_params)
+        redirect_to @song, notice: "Song was successfully updated."
+      else
+        render :edit, status: :unprocessable_entity
       end
     end
   
@@ -77,10 +74,12 @@ class SongsController < ApplicationController
     private
 
     def set_song
+      @song = Song.find(params[:id])
+    end
+
+    def set_owned_song
       @song = current_user.songs.find(params[:id])
-  rescue ActiveRecord::RecordNotFound
-    redirect_to songs_path, alert: "Song not found or access denied."
-  end
+    end
     
   
     def song_params

@@ -1,52 +1,23 @@
- <% if user_signed_in? %>
-
-<!--  advises -->
-<center><p style="color: green"><%= notice %></p></center>
-
 <% content_for :title, "Posts" %>
-<% if user_signed_in? %>
-<center>
-<% if current_user.admin? %>
-<p> ------- YOU ARE THE ADMIN -------  </p>
-<% end %>
 
-<!-- 
-  <#%= current_user.follow_requests.each do |request| %>
-    <#%= request.followerable.email %> Want to follow you %>
-    <#%= button_to "Accept", accept_path(request.followerable) %>
-    <#%= button_to "Decline", decline_path(request.followerable) %>
-      <#% end %>         
-  <p>Followers
-      <% current_user.followers.each do |follower| %>
-        <%= link_to follower.username, follower %>
-        <% end %>
-        <br>
-  Followwing</p> 
-        <% current_user.followers.each do |following| %>
-          <%= link_to following.username, following %>
-          <% end %>
-          <% end %>
--->
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">Your community</h1>
+    <div class="d-flex gap-2">
+      <%= link_to "My posts", user_posts_path(current_user), class: "btn btn-outline-primary" %>
+      <%= link_to "New post", new_post_path, class: "btn btn-primary" %>
+    </div>
+  </div>
 
-<h2>Posts</h2>
-
-<div id="posts">
-  <% @posts.reverse.each do |post| %>
-  <%= render post %>
-  
-  <br>
-  <% end %>
-</div>
-
-
-  <%# @song.reverse.each do |song| %>
-  <%#= render partial: "audio_player", locals: { song: song } %>
-<%# end %> 
-
-<hr>
-  <%= link_to "New post", new_post_path %>
-<% end %>
-
-</div>
-</div>
-</div>
+  <p class="text-success"><%= notice %></p>
+  <div id="posts" class="d-flex flex-column gap-3">
+    <% if @posts.any? %>
+      <%= render @posts %>
+    <% else %>
+      <div class="card p-4 text-center">
+        <p class="mb-2">No posts yet. Share the first one with your community.</p>
+        <%= link_to "Create a post", new_post_path, class: "btn btn-primary align-self-center" %>
+      </div>
+    <% end %>
+  </div>
+</main>

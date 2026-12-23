@@ -28,7 +28,8 @@ class CommentsController < ApplicationController
 
   # POST /comments or /comments.json
   def create
-    @comment = Comment.new(comment_params)
+    @post = Post.find(params.require(:comment).fetch(:post_id))
+    @comment = @post.comments.build(comment_params.merge(user: current_user))
 
     respond_to do |format|
       if @comment.save
@@ -46,7 +47,7 @@ class CommentsController < ApplicationController
     if @comment.user == current_user
       respond_to do |format|
         if @comment.update(comment_params)
-          format.html { redirect_to @comment, notice: "Comment was successfully updated." }
+          format.html { redirect_to @comment.post, notice: "Comment was successfully updated." }
           format.json { render :show, status: :ok, location: @comment }
         else
           format.html { render :edit, status: :unprocessable_entity }
@@ -62,13 +63,15 @@ class CommentsController < ApplicationController
   # DELETE /comments/1 or /comments/1.json
   def destroy
     if @comment.user == current_user
-    @comment.destroy!
+      @comment.destroy!
 
-    respond_to do |format|
-      format.html { redirect_to comments_path, status: :see_other, notice: "Comment was successfully destroyed." }
-      format.json { head :no_content }
+      respond_to do |format|
+        format.html { redirect_to @comment.post, status: :see_other, notice: "Comment was successfully destroyed." }
+        format.json { head :no_content }
+      end
+    else
+      redirect_to comments_path, alert: "You are not authorized to delete this comment."
     end
-  end
   end
 
   private
@@ -79,6 +82,6 @@ class CommentsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def comment_params
-      params.require(:comment).permit(:text, :user_id, :post_id)
+      params.require(:comment).permit(:text)
     end
 end

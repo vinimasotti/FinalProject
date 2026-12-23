@@ -1,48 +1,31 @@
-<div class="container">
+<main class="container py-5">
   <div class="row justify-content-center">
-    <div class="col-md-4">
-<br>
-    <h3 class="text-center">Log in</h3>
-    <hr>
-
-    <!-- Form Start -->
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "needs-validation" }) do |f| %>
-      
-      <!-- Email Field -->
-      <div class="form-group text-center mb-4">
-        <%= f.label :email %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:"form-control border-2 rounded-pill mt-3 px-4 py-2 w-100" %>
-   
-        <br>
-      <!-- Password Field -->
-      <div class="form-group mb-4">
-        <%= f.label :password %>
-        <%= f.password_field :password, autocomplete: "current-password", class:"form-control border-2 rounded-pill mt-3 px-4 py-2 w-100" %>
-   <br>
-
-      <!-- Remember Me Field -->
-      <% if devise_mapping.rememberable? %>
-        <div class="form-check mb-3">
-          <%= f.check_box :remember_me %>
-          <%= f.label :remember_me, class: "form-check-label" %>
-     
-      <% end %>
-
-      <!-- Submit Button -->
-        <%= f.submit "Log in", class: "btn btn-primary form-control border-2 rounded-pill mt-3 px-4 py-2 w-100" %>
-  
-    <% end %>
-
-    <!-- Links -->
-
-      <%= render "devise/shared/links" %>
-    
+    <div class="col-12 col-sm-9 col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h3 text-center mb-4">Welcome back</h1>
+          <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |form| %>
+            <div class="mb-3">
+              <%= form.label :email, class: "form-label" %>
+              <%= form.email_field :email, autofocus: true, autocomplete: "email", required: true, class: "form-control" %>
+            </div>
+            <div class="mb-3">
+              <%= form.label :password, class: "form-label" %>
+              <%= form.password_field :password, autocomplete: "current-password", required: true, class: "form-control" %>
+            </div>
+            <% if devise_mapping.rememberable? %>
+              <div class="form-check mb-3">
+                <%= form.check_box :remember_me, class: "form-check-input" %>
+                <%= form.label :remember_me, class: "form-check-label" %>
+              </div>
+            <% end %>
+            <%= form.submit "Log in", class: "btn btn-primary w-100" %>
+          <% end %>
+          <div class="text-center mt-3">
+            <%= render "devise/shared/links" %>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  </div>
-  </div>
-  </div>
-  </div>
-  </div>
-  </div>
-  </div>
-  
+</main>

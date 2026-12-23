@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Music Application" %></title>
+    <title><%= content_for(:title) || "AudioGram" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -17,17 +13,21 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "bootstrap/dist/css/bootstrap.min", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "bootstrap/dist/js/bootstrap.bundle.min", defer: true %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
     <%= render "layouts/navbar" %>
     <%= yield %>
-    <center>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-    </center>
+    <% if notice.present? || alert.present? %>
+      <div class="container mt-3" aria-live="polite">
+        <% if notice.present? %><div class="alert alert-success"><%= notice %></div><% end %>
+        <% if alert.present? %><div class="alert alert-warning"><%= alert %></div><% end %>
+      </div>
+    <% end %>
     <%= render "layouts/footer" %>
   </body>
 </html>

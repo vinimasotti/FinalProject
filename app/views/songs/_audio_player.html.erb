@@ -9,7 +9,8 @@
     <% else %>
       <p>No audio file attached.</p>
     <% end %>
-      <%= link_to "ℹ️", song_path(song), class: "btn btn-light" %>
+      <p class="text-muted">Shared by <%= link_to(song.user.username.presence || song.user.email, song.user) %></p>
+      <%= link_to "Song details", song_path(song), class: "btn btn-outline-secondary" %>
   </center>
   <hr>
 </div>

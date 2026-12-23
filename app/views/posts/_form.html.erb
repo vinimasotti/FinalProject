@@ -11,10 +11,6 @@
     <% end %>
   
   <div>
-    <%= form.text_field :user_id, type: "hidden", value: current_user.id %>
-  </div>
-
-  <div>
     <% invalid = post.errors.include?(:description) %>
     <%= form.label :description, style: "display: block" %>
     <%= form.text_field :description, class: "form-control border-2 rounded-pill mt-3 px-4 py-2 w-100" %>

@@ -1,109 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-   <content="width=device-width, initial-scale=1.0">
-    <title>Navbar Example</title>
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-</head>
-
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-      <!-- Brand -->
-      <%= link_to "Home", user_signed_in? ? posts_path : root_path, class: "navbar-brand" %>
-
-      <% unless user_signed_in? %>
-      <div class="p-1 bg-dark shadow-lg rounded text-white display-8 font-weight-bold">AudioGram</div>
-      <% end %>
-      
-    <!-- Search Form -->
-      <% if user_signed_in? %>
-      <%= form_with url: songs_path, method: :get, class: "form-inline my-2 my-lg-0" do |form| %>
-        <%= form.search_field :query, value: params[:query], placeholder: "Song Search", class: "form-control mr-sm-2", required: true, minlength: 1, pattern: ".*\\S+.*"%>
-        <%= form.submit "🔎",class:"btn btn-outline-secondary my-1 my-sm-0"%>
-      <% end %>
-      <% end %>
-
-      <!-- Navbar Toggler -->
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <%= link_to "Home", user_signed_in? ? posts_path : root_path, class: "navbar-brand" %>
+    <span class="navbar-text text-white me-3">AudioGram</span>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Navbar Links -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto">
-        <% if user_signed_in? %>
-          <!-- Profile Link -->
-          <li class="nav-item">
-            <%= link_to "My Profile", current_user, class: "nav-link" %>
-          </li>
+    <div class="collapse navbar-collapse" id="main-navigation">
+      <% if user_signed_in? %>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><%= link_to "Feed", posts_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "My Posts", user_posts_path(current_user), class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "My Profile", current_user, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Songs", songs_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "New Post", new_post_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "New Song", new_song_path, class: "nav-link" %></li>
+        </ul>
 
-          <!-- New Post Link -->
-          <li class="nav-item">
-            <%= link_to "New Post", new_post_path, class: "nav-link" %>
-          </li>
-
-          <!-- Posts Link -->
-          <li class="nav-item">
-            <%= link_to "Posts", posts_path, class: "nav-link" %>
-          </li>
-
-          <!-- New Song Link -->
-          <li class="nav-item">
-            <%= link_to "New Song", new_song_path, class: "nav-link" %>
-          </li>
-
-          <!-- Songs Link -->
-          <% if user_signed_in? %>
-          <li class="nav-item">
-            <%= link_to "Songs", songs_path, class: "nav-link" %>
-          </li>
-          <%end%>
-
-          <!-- View My Posts Link 
-          <li class="nav-item">
-            <%= link_to "View My Posts", posts_myposts_path, class: "nav-link" %>
-          </li>
-          -->
-
-          <!-- View My Songs Link
-          <li class="nav-item">
-            <%= link_to "View My Songs UNFINISHED",  class: "nav-link" %>
-          </li>
-           
-          -->
-          <!-- Edit Account Link 
-          <li class="nav-item">
-            <%= link_to "Edit Account", edit_user_registration_path, class: "nav-link" %>
-          </li>
-          -->
-
-          <!-- Profile Avatar -->
-          <% if current_user.avatar.attached? %>
-            <li class="nav-item">
-              <%= image_tag current_user.avatar, style: "width: 50px; height: 50px;", class: "nav-link" %>
-            </li>
-          <% end %>
-
-          <!-- Sign Out Link -->
-          <li class="nav-item">
-            <%= link_to "Sign out", destroy_user_session_path, method: :delete, class: "nav-link" %>
-          </li>
-
-          
-
+        <% if current_user.avatar.attached? %>
+          <%= image_tag current_user.avatar, alt: "Your profile avatar", class: "rounded-circle me-3", width: 40, height: 40 %>
         <% end %>
-        
-      </ul>
+
+        <%= form_with url: songs_path, method: :get, class: "d-flex me-lg-3", role: "search" do |form| %>
+          <%= form.search_field :query, value: params[:query], placeholder: "Search songs", class: "form-control me-2", aria: { label: "Search songs" } %>
+          <%= form.submit "Search", class: "btn btn-outline-light" %>
+        <% end %>
+
+        <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn btn-outline-light mt-2 mt-lg-0" %>
+      <% else %>
+        <div class="ms-auto d-flex gap-2">
+          <%= link_to "Log in", new_user_session_path, class: "btn btn-outline-light" %>
+          <%= link_to "Create account", new_user_registration_path, class: "btn btn-primary" %>
+        </div>
+      <% end %>
     </div>
-  </nav>
-
-  <!-- jQuery and Bootstrap Bundle (includes Popper) -->
-  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
-
-
+  </div>
+</nav>

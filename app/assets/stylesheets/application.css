@@ -29,7 +29,7 @@ body {
   line-height: 1.6;
   color: #333;
   background-color: #f4f4f9;
-  padding: 20px;
+  padding: 0;
 }
 
 a {
@@ -60,40 +60,12 @@ a:hover {
   color: #ccc;
 }
 
-/* Button Styles */
-button,
-.btn-primary {
-  padding: 10px 20px;
-  background-color: #007bff;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  font-size: 14px;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-}
-
-button:hover,
-.btn-primary:hover {
-  background-color: #0056b3;
-}
-
-/* Form Styles */
-form {
-  display: flex;
-  align-items: center;
-}
-
 .search-field {
   padding: 8px;
   font-size: 14px;
   width: 200px;
   border: 1px solid #ccc;
   border-radius: 4px;
-}
-
-form .btn-primary {
-  margin-left: 8px;
 }
 
 /* Post Container */

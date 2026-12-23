@@ -1,23 +1,21 @@
 class PostsController < ApplicationController
-  before_action :authenticate_user!, except: [:index, :show]
-  before_action :set_post, only: %i[ show edit update destroy ]
+  before_action :authenticate_user!
+  before_action :set_post, only: %i[ show ]
+  before_action :set_owned_post, only: %i[ edit update destroy ]
 
   # GET /posts or /posts.json
   def index
-    @posts = Post.all
-    @song = Song.all
+    @posts = Post.includes(:user, :comments, :likes).order(created_at: :desc)
   end
 
   # GET /posts/1 or /posts/1.json
   def show
-    @post = Post.find(params[:id])
     @comment = @post.comments.build
-    @song = @post.song || Song.new  # Assign a new Song if no association exists
-    @alternate_post = Post.find(params[:id])
+    @alternate_post = @post
   end
 
   def myposts
-    @posts = current_user.posts.includes(:user) 
+    @posts = current_user.posts.includes(:user).order(created_at: :desc)
   end
 
   # GET /posts/new
@@ -33,7 +31,7 @@ class PostsController < ApplicationController
 
   # POST /posts or /posts.json
   def create
-    @post = Post.new(post_params)
+    @post = current_user.posts.build(post_params)
 
     #@song = Song.new(post_params)
     respond_to do |format|
@@ -73,10 +71,11 @@ class PostsController < ApplicationController
   def search
     @query = params[:query]
     @posts = if @query.present?
-          Post.where("title LIKE ? OR artist LIKE ?", "%#{@query}%", "%#{@query}%")
-        else
-          Post.all
-        end
+      query = ActiveRecord::Base.sanitize_sql_like(@query)
+      Post.where("title ILIKE :query OR description ILIKE :query", query: "%#{query}%")
+    else
+      Post.all
+    end
     render :index
   end
 
@@ -86,12 +85,15 @@ class PostsController < ApplicationController
       @post = Post.find(params[:id])
     end
 
+    def set_owned_post
+      @post = current_user.posts.find(params[:id])
+    end
+
     # Only allow a list of trusted parameters through.
     def post_params
       params.require(:post).permit(
         :title,
         :description,
-        :user_id,
         :song,
         images: []  # permit images as an array
       )

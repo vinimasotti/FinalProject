@@ -74,6 +74,7 @@ end
 require 'capybara/rspec' # for testing JS 
 Capybara.javascript_driver = :selenium_chrome_headless
 require 'shoulda/matchers'
+require_relative 'features/_session_helpers'
 
 Shoulda::Matchers.configure do |config|
   config.integrate do |with|
@@ -83,8 +84,6 @@ Shoulda::Matchers.configure do |config|
 end
 
   # spec/rails_helper.rb or spec/spec_helper.rb
-  Dir[Rails.root.join('spec/features/**/*.rb')].each { |f| require f }
-
 RSpec.configure do |config|
   config.include Features::SessionHelpers, type: :feature
 end
