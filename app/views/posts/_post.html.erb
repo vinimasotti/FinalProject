@@ -1,30 +1,27 @@
- <% if user_signed_in? %>
-<div id="<%= dom_id(post) %>" class="post" style="display: flex; flex-direction: column; align-items: center; text-align: center; margin: auto; max-width: 600px;">
-   <div class="post-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-    <p class="post-title"><%= post.title %></p>
+<article id="<%= dom_id(post) %>" class="post card mx-auto w-100" style="max-width: 640px;">
+  <div class="card-body">
+    <p class="mb-1 text-muted">
+      Posted by <%= link_to(post.user.username.presence || post.user.email, post.user) %>
+      <span aria-hidden="true">·</span>
+      <%= time_ago_in_words(post.created_at) %> ago
+    </p>
+    <h2 class="h4 post-title"><%= post.title %></h2>
     <p class="post-description"><%= post.description %></p>
-    <!-- <p class="post-keywords"><%= post.keywords %></p>
-    <p class="post-keywords"><%= post.user.id %></p> -->
-    <p  <#%= link_to post.user.username, post.user if post.user.present? %> </p>
-
-    <%= link_to "View Post", post, class: "post-link" %>
-
-    <%#= button_to "likes", likes_path, params: { like: { post_id: post.id } }, method: :post %>
-    <%#= button_to "Like", likes_path, method: :post, params: { like: { post_id: post.id } } %>
-    <%#= post.likes.count %> 
 
     <% post.images.each do |image| %>
       <div class="image-container">
-       <%= image_tag(image, class: "post-image", style: "object-fit: contain; width: 400px; height: 400px;") %>  
-    </div>
-
-
-   
+        <%= image_tag image, class: "post-image", loading: "lazy", alt: "Image shared in #{post.title}" %>
+      </div>
     <% end %>
+
+    <div class="d-flex align-items-center gap-3 mt-3">
+      <% if post.likes.exists?(user_id: current_user.id) %>
+        <%= button_to "Unlike · #{post.likes.size}", post_like_path(post), method: :delete, class: "btn btn-outline-danger" %>
+      <% else %>
+        <%= button_to "Like · #{post.likes.size}", post_like_path(post), method: :post, class: "btn btn-outline-primary" %>
+      <% end %>
+      <%= link_to "#{post.comments.size} comments", post_path(post, anchor: "comments"), class: "btn btn-link" %>
+      <%= link_to "View post", post, class: "btn btn-link" %>
+    </div>
   </div>
-</div>
-
-Posted by:<%= link_to post.user.username, post.user if post.user.present? %>
-<br>
-
-<% end %>
+</article>

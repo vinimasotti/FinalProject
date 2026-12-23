@@ -1,41 +1,19 @@
- <% if user_signed_in? %>
-
- 
 <%= form_with(model: comment) do |form| %>
   <% if comment.errors.any? %>
-    style="color: red; border: 1px solid #ccc; border-radius: 5px; padding: 10px; background-color: #f9f9f9;">
-      <p><%= pluralize(comment.errors.count, "error") %> found: </p>
-      <ul>
+    <div class="alert alert-danger">
+      <p><%= pluralize(comment.errors.count, "error") %> prevented this comment from being saved:</p>
+      <ul class="mb-0">
         <% comment.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
       </ul>
-        </div>
-      <% end %>
-
-      <!-- temporary 100 characteres limit -->
-      <div class="form-row" style="border: 1px solid #ccc; border-radius: 5px; padding: 10px; background-color: #f9f9f9;">
-        <%= form.label :text, "Your Text:" %>
-     <%= form.text_field :text, 
-      required: true, 
-      maxlength: 100, 
-      class: "form-control rounded-pill" %>
-    <br>
-
-
-
-    <%= form.text_field :user_id, value: current_user.id, type:"hidden"  %>
-    <%= form.text_field :post_id, type:"hidden" %>
- 
-   
-    <%= form.submit "Create", class: "btn btn-success btn-lg-4 rounded-pill shadow d-block mx-auto" do %>
-      <i class="bi bi-plus-circle"></i> Create
-    <% end %>
-
+    </div>
+  <% end %>
+  <%= form.hidden_field :post_id, value: comment.post_id %>
+  <div class="mb-3">
+    <%= form.label :text, "Add a comment", class: "form-label" %>
+    <%= form.text_field :text, required: true, maxlength: 300, class: "form-control", placeholder: "Write a comment..." %>
+  </div>
+  <%= form.submit "Comment", class: "btn btn-primary" %>
 <% end %>
-
-<% end %>
-</div>
-</div>
-</div>
 

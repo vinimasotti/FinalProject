@@ -1,19 +1,24 @@
- <% if user_signed_in? %>
-
-<center> <h3>Songs </h3> </center>
-<hr>
-
-<br>
-
-<% @songs.each do |song| %>
-  <%= render partial: "audio_player", locals: { song: song } %>
-<% end %>
-
-<br>
-<hr>
-<br>
-<center><h4> Click on the button below to add a new song <br>
-<%= link_to "New song", new_song_path %> </center> </h4>
-
-
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">Community songs</h1>
+    <%= link_to "Upload a song", new_song_path, class: "btn btn-primary" %>
+  </div>
+  <% if params[:query].present? %>
+    <p>Results for “<%= params[:query] %>”</p>
   <% end %>
+  <% if @songs.any? %>
+    <div class="row g-3">
+      <% @songs.each do |song| %>
+        <div class="col-12 col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <%= render partial: "audio_player", locals: { song: song } %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-muted">No songs found. Be the first to upload one.</p>
+  <% end %>
+</main>

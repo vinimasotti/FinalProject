@@ -47,9 +47,7 @@ class UsersController < ApplicationController
 
    def posts
     @user = User.find(params[:user_id])
-    @posts = @user.posts.order(created_at: :desc)
-    
-
+     @posts = @user.posts.includes(:user, :comments, :likes).order(created_at: :desc)
   end
 
   private 

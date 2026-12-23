@@ -18,7 +18,7 @@ feature 'Navbar' do
       # No links that require login
       expect(page).not_to have_link('My Profile')
       expect(page).not_to have_link('New Post')
-      expect(page).not_to have_link('Posts')
+      expect(page).not_to have_link('Feed')
       expect(page).not_to have_link('New Song')
       expect(page).not_to have_link('Songs')
       expect(page).not_to have_link('Sign out')
@@ -46,18 +46,18 @@ feature 'Navbar' do
       expect(page).to have_link('Home', href: posts_path)
 
       # Search form present
-      expect(page).to have_selector('form input[type="search"][placeholder="Song Search"]')
+      expect(page).to have_selector('form input[type="search"][placeholder="Search songs"]')
 
       # User navigation links
       expect(page).to have_link('My Profile', href: user_path(user))
       expect(page).to have_link('New Post', href: new_post_path)
-      expect(page).to have_link('Posts', href: posts_path)
+      expect(page).to have_link('Feed', href: posts_path)
       expect(page).to have_link('New Song', href: new_song_path)
       expect(page).to have_link('Songs', href: songs_path)
-      expect(page).to have_link('Sign out', href: destroy_user_session_path)
+      expect(page).to have_button('Sign out')
 
       # Avatar image present with correct style
-      expect(page).to have_css("img[src*='avatar.png'][style*='width: 50px; height: 50px;']")
+      expect(page).to have_css("img[src*='avatar.png'][width='40'][height='40']")
 
       # Navbar toggler button present (for mobile)
       expect(page).to have_selector('button.navbar-toggler')
