@@ -1,5 +1,5 @@
 pin "rails_admin", preload: true
-pin "rails_admin/src/rails_admin/base", to: "https://ga.jspm.io/npm:rails_admin@3.2.1/src/rails_admin/base.js"
+pin "rails_admin/src/rails_admin/base", to: "https://ga.jspm.io/npm:rails_admin@3.3.2/src/rails_admin/base.js"
 pin "@hotwired/turbo", to: "https://ga.jspm.io/npm:@hotwired/turbo@7.3.0/dist/turbo.es2017-esm.js"
 pin "@hotwired/turbo-rails", to: "https://ga.jspm.io/npm:@hotwired/turbo-rails@7.3.0/app/javascript/turbo/index.js"
 pin "@popperjs/core", to: "https://ga.jspm.io/npm:@popperjs/core@2.11.8/dist/esm/popper.js"

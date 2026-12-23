@@ -5,7 +5,7 @@
 # docker run -d -p 80:80 -p 443:443 --name my-app -e RAILS_MASTER_KEY=<value from config/master.key> my-app
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version
-ARG RUBY_VERSION=3.3.4
+ARG RUBY_VERSION=3.3.14
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 # Rails app lives here
@@ -22,8 +22,15 @@ ENV RAILS_ENV="production" \
     BUNDLE_PATH="/usr/local/bundle" \
     BUNDLE_WITHOUT="development"
 
+# Use a current Node runtime to build JavaScript and CSS assets.
+FROM docker.io/library/node:26-bookworm-slim AS node
+RUN npm install --global yarn@1.22.22
+
 # Throw-away build stage to reduce size of final image
 FROM base AS build
+
+# Install Node and Yarn for CSS asset compilation.
+COPY --from=node /usr/local/ /usr/local/
 
 # Install packages needed to build gems
 RUN apt-get update -qq && \
@@ -35,6 +42,10 @@ COPY Gemfile Gemfile.lock ./
 RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile --gemfile
+
+# Install JavaScript dependencies used by the asset build.
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
 
 # Copy application code
 COPY . .
