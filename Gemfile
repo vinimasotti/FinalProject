@@ -69,7 +69,7 @@ group :test do
   #gem "selenium-webdriver"
 end
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 gem 'followability', github: 'nejdetkadir/followability'
 gem 'ransack'
 gem "rails_admin"
