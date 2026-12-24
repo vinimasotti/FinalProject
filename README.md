@@ -1,23 +1,13 @@
 # README
 
-# Current Version 1.0  <br> 
+# Current Version 1.1  <br> 
 
 # Updates: <br> 
-- UI improved <br>
-- Search button for songs <br>
-- User settings updates <br>
-- Like buttons added <br>
-- Followability <br>
-- Comments section updated <br>
-- File uploads  <br>
-- Total data uploaded added <br>
-- Song and post form updated <br>
-- Bug fixes <br>
-- Tests cases added (see branch test)
+- Deployment in test at AWS Lightsail
+- Copilot agents
+- 
+- 
 
-
-
-# OFFICIAL LAUNCH - MAY 28th # <br>
 
 ## Run locally
 
